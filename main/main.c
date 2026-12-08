@@ -510,8 +510,8 @@ static void restart_into_app(void) {
 
 static size_t                       display_h_res        = 0;
 static size_t                       display_v_res        = 0;
-static lcd_color_rgb_pixel_format_t display_color_format = LCD_COLOR_PIXEL_FORMAT_RGB565;
-static lcd_rgb_data_endian_t        display_data_endian  = LCD_RGB_DATA_ENDIAN_LITTLE;
+static bsp_display_color_format_t   display_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB;
+static bsp_display_endianness_t     display_data_endian  = BSP_DISPLAY_ENDIAN_LITTLE;
 static fbdraw_t                     fb                   = {0};
 static QueueHandle_t                input_event_queue    = NULL;
 
@@ -936,7 +936,7 @@ void app_main(void) {
     const bsp_configuration_t bsp_configuration = {
         .display =
             {
-                .requested_color_format = LCD_COLOR_PIXEL_FORMAT_RGB565,
+                .requested_color_format = BSP_DISPLAY_COLOR_FORMAT_16_565RGB,
                 .num_fbs                = 1,
             },
     };
@@ -958,7 +958,7 @@ void app_main(void) {
     // which fbdraw bakes into its user-coordinate transform. If the BSP
     // ever reports a different rotation or format we abort rather than
     // silently render wrong.
-    if (display_color_format != LCD_COLOR_PIXEL_FORMAT_RGB565) {
+    if (display_color_format != BSP_DISPLAY_COLOR_FORMAT_16_565RGB) {
         ESP_LOGE(TAG, "fbdraw expects RGB565 (got %d)", display_color_format);
         return;
     }
